@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:36 by acamargo          #+#    #+#             */
-/*   Updated: 2026/11/30 23:59:09 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:24:33 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ Render::Render()
 
 Render::~Render()
 {
+	this->_vk_instance.destroyDebugUtilsMessengerEXT(this->_debugMessenger, nullptr, this->_dldi);
 	this->_vk_instance.destroy();
 	glfwDestroyWindow(this->_win);
 	glfwTerminate();
@@ -42,7 +43,7 @@ GLFWwindow*	Render::getWindow(void)
 void	Render::run()
 {
 	this->_initWindow();
-	this->_initVk();
+	this->initVk_();
 }
 
 void	Render::_initWindow()
@@ -59,19 +60,20 @@ void	Render::_initWindow()
 		throw RenderError("Failed creating window");
 }
 
-void	Render::_initVk(void)
+void	Render::initVk_(void)
 {
 	try
 	{
-		this->_create_vk_instance();
-		this->_dldi = vk::detail::DispatchLoaderDynamic(this->_vk_instance, vkGetInstanceProcAddr);
+		this->create_vk_instance_();
+		if (DEBUG)
+			this->create_vk_debug_messenger_();
 	}catch (std::exception& e)
 	{
-
+		std::cerr << e.what() << '\n';
 	}
 }
 
-void	Render::_create_vk_instance(void)
+void	Render::create_vk_instance_(void)
 {
 	uint32_t	version_api;
 	vkEnumerateInstanceVersion(&version_api);
@@ -90,8 +92,9 @@ void	Render::_create_vk_instance(void)
 	}
 	std::vector<const char*>	validation_layers;
 	validation_layers.push_back("VK_LAYER_KHRONOS_validation");
-	if (!this->_check_if_supported(extensions, validation_layers, DEBUG))
+	if (!this->check_if_supported_(extensions, validation_layers, DEBUG))
 		throw Render::RenderError("Error: Extension or Validation Layer not supported");
+	extensions.push_back(vk::EXTDebugUtilsExtensionName);
 	/*
 	 * Creating the vulkan instance
 	 */
@@ -100,34 +103,34 @@ void	Render::_create_vk_instance(void)
 											static_cast<uint32_t>(validation_layers.size()), validation_layers.data(),
 											static_cast<uint32_t>(extensions.size()), extensions.data());
 	this->_vk_instance = vk::createInstance(instance_info);
+	this->_dldi = vk::detail::DispatchLoaderDynamic(this->_vk_instance, vkGetInstanceProcAddr);
 }
 
-VKAPI_ATTR VkBool32 VKAPI_CALL debugCallback(
+VKAPI_ATTR vk::Bool32 VKAPI_CALL debugCallback(
 		vk::DebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
 		vk::DebugUtilsMessageTypeFlagsEXT messageType,
 		const vk::DebugUtilsMessengerCallbackDataEXT* pCallbackData,
 		void* pUserData)
 {
 	(void)pUserData;
-	(void)messageSeverity;
-	(void)messageType;
-	std::cerr << "validation layer: " << pCallbackData->pMessage << '\n';
-	return VK_FALSE;
+	if (messageSeverity | (vk::DebugUtilsMessageSeverityFlagBitsEXT::eError & vk::DebugUtilsMessageSeverityFlagBitsEXT::eWarning))
+		std::cerr << "validation layer: " << vk::to_string(messageType) << " message: " << pCallbackData->pMessage << '\n';
+	return vk::False;
 }
 
-void	Render::_create_vk_debug_msg(void)
+void	Render::create_vk_debug_messenger_(void)
 {
 	vk::DebugUtilsMessengerCreateInfoEXT	create_info(
 			vk::DebugUtilsMessengerCreateFlagsEXT(),
-			vk::DebugUtilsMessageSeverityFlagBitsEXT::eVerbose | vk::DebugUtilsMessageSeverityFlagBitsEXT::eWarning | vk::DebugUtilsMessageSeverityFlagBitsEXT::eError,
+			vk::DebugUtilsMessageSeverityFlagBitsEXT::eWarning | vk::DebugUtilsMessageSeverityFlagBitsEXT::eError,
 			vk::DebugUtilsMessageTypeFlagBitsEXT::eGeneral | vk::DebugUtilsMessageTypeFlagBitsEXT::eValidation | vk::DebugUtilsMessageTypeFlagBitsEXT::ePerformance,
 			debugCallback,
 			nullptr
 			);
-
+	this->_debugMessenger = this->_vk_instance.createDebugUtilsMessengerEXT(create_info, nullptr, this->_dldi);
 }
 
-bool	Render::_check_if_supported(std::vector<const char*> const& extensions,
+bool	Render::check_if_supported_(std::vector<const char*> const& extensions,
 									std::vector<const char*> const& validation_layers,
 									bool debug) const
 {

@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:45 by acamargo          #+#    #+#             */
-/*   Updated: 2026/11/30 23:29:47 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:24:28 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include "Utils.h"
 
 #ifndef DEBUG
-#define DEBUG true
+#define DEBUG false
 #endif
 
 class	Render
@@ -44,10 +44,10 @@ private:
 	 * Vulkan
 	 */
 	void								_initWindow(void);
-	bool								_check_if_supported(std::vector<const char*> const&, std::vector<const char*> const&, bool) const;
-	void								_initVk(void);
-	void								_create_vk_instance(void);
-	void								_create_vk_debug_msg(void);
+	bool								check_if_supported_(std::vector<const char*> const&, std::vector<const char*> const&, bool) const;
+	void								initVk_(void);
+	void								create_vk_instance_(void);
+	void								create_vk_debug_messenger_();
 	vk::Instance						_vk_instance;
 	vk::detail::DispatchLoaderDynamic	_dldi;
 	vk::DebugUtilsMessengerEXT			_debugMessenger;

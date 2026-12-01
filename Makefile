@@ -4,7 +4,7 @@ SRCS = main.cpp \
 INCLUDES = Render.h \
 		   Utils.h 
 
-CFLAGS = -Wall -Werror -Wextra -g3
+CFLAGS = -Wall -Werror -Wextra
 LINKFLAGS= -lglfw -lvulkan
 CC = c++
 OBJS = ${SRCS:.cpp=.o}
@@ -24,5 +24,8 @@ clean:
 
 fclean: clean
 	$(RM) $(NAME)
+
+debug: CFLAGS += -g3 -DDEBUG=1
+debug: $(NAME)
 
 re: fclean all
