@@ -6,22 +6,20 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:36 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/01 16:24:33 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:53:13 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Render.h"
 
-Render::Render()
+Render::Render() : _win(NULL)
 {
-
 }
 
 Render::~Render()
 {
-	this->_vk_instance.destroyDebugUtilsMessengerEXT(this->_debugMessenger, nullptr, this->_dldi);
-	this->_vk_instance.destroy();
-	glfwDestroyWindow(this->_win);
+	if (this->_win)
+		glfwDestroyWindow(this->_win);
 	glfwTerminate();
 }
 
@@ -42,36 +40,69 @@ GLFWwindow*	Render::getWindow(void)
 
 void	Render::run()
 {
-	this->_initWindow();
-	this->initVk_();
+	try
+	{
+		this->initWindow_();
+		this->initialize_objects_();
+	}catch (std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
+	}
 }
 
-void	Render::_initWindow()
+void	Render::initWindow_()
 {
 #ifdef GLFW_PLATFORM
 	glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
 #endif
 	if (glfwInit() != GLFW_TRUE)
 		throw RenderError("Failed initialazing glfw");
-	glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
+	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
 	glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
 	this->_win = glfwCreateWindow(800, 600, "test", NULL, NULL);
 	if (!this->_win)
 		throw RenderError("Failed creating window");
+	glfwMakeContextCurrent(this->_win);
 }
 
-void	Render::initVk_(void)
+void	Render::initialize_objects_(void)
 {
+	//Generating VBO
+	
+	VertexBufferObj	vbo;
+	VertexArrayObj	vao;
+	GLfloat	vertices[9] = {-0.5, 0.f, 0.f, 0.5f, 0.f, 0.f, 0.f, 0.5f, 0.f};
+	vbo.getObjData().insert(vbo.getObjData().begin(), vertices, vertices + 9);
+	glGenBuffers(1, &vbo.getId());
+	glBindBuffer(GL_ARRAY_BUFFER, vbo.getId());
+	glBufferData(GL_ARRAY_BUFFER,
+				vbo.getObjData().size() * sizeof(GLfloat),
+				vbo.getObjData().data(),
+				GL_STATIC_DRAW);
+	glGenVertexArrays(1, &vao.getId());
+	glBindVertexArray(vao.getId());
+	glEnableVertexAttribArray(0);
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 0, nullptr);
+
+
+
+
+	/*
 	try
 	{
 		this->create_vk_instance_();
 		if (DEBUG)
-			this->create_vk_debug_messenger_();
+	j		this->create_vk_debug_messenger_();
 	}catch (std::exception& e)
 	{
 		std::cerr << e.what() << '\n';
 	}
+	*/
 }
+
+/*
 
 void	Render::create_vk_instance_(void)
 {
@@ -79,9 +110,7 @@ void	Render::create_vk_instance_(void)
 	vkEnumerateInstanceVersion(&version_api);
 	version_api &= ~(0xFFFU);
 	vk::ApplicationInfo	app_info("Vulkan", version_api, "no engine", version_api, version_api);
-	/*
-	 *	Creating the extensions that GLFW needs to work with vulkan
-	 */
+	 //	Creating the extensions that GLFW needs to work with vulkan
 	uint32_t	glfw_extension_count = 0;
 	const char**	glfw_extensions = glfwGetRequiredInstanceExtensions(&glfw_extension_count);
 	std::vector<const char*>	extensions(glfw_extensions, glfw_extensions + glfw_extension_count);
@@ -95,9 +124,7 @@ void	Render::create_vk_instance_(void)
 	if (!this->check_if_supported_(extensions, validation_layers, DEBUG))
 		throw Render::RenderError("Error: Extension or Validation Layer not supported");
 	extensions.push_back(vk::EXTDebugUtilsExtensionName);
-	/*
-	 * Creating the vulkan instance
-	 */
+	 //Creating the vulkan instance
 	vk::InstanceCreateInfo	instance_info(vk::InstanceCreateFlags(),
 											&app_info,
 											static_cast<uint32_t>(validation_layers.size()), validation_layers.data(),
@@ -171,3 +198,4 @@ bool	Render::check_if_supported_(std::vector<const char*> const& extensions,
 	}
 	return true;
 }
+*/

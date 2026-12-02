@@ -6,13 +6,12 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:07:43 by acamargo          #+#    #+#             */
-/*   Updated: 2026/11/30 22:32:57 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:41:21 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Render.h"
 #include <GLFW/glfw3.h>
-#include <vulkan/vulkan.hpp>
 
 
 int	main()
@@ -27,6 +26,8 @@ int	main()
 	}
 	while (!glfwWindowShouldClose(render.getWindow()))
 	{
+		glClear(GL_COLOR_BUFFER_BIT);
+		glfwSwapBuffers(render.getWindow());
 		glfwPollEvents();
 	}
 		return 0;

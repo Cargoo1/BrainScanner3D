@@ -1,15 +1,17 @@
 SRCS = main.cpp \
-	   Render.cpp 
+	   Render.cpp \
+	   VertexArrayObj.cpp
 
 INCLUDES = Render.h \
-		   Utils.h 
+		   Utils.h \
+		   VertexArrayObj.h
 
 CFLAGS = -Wall -Werror -Wextra
-LINKFLAGS= -lglfw -lvulkan
+LINKFLAGS= -lglfw -lGL
 CC = c++
 OBJS = ${SRCS:.cpp=.o}
 RM = rm -f
-NAME = vulkan
+NAME = brainscanner
 
 all: $(NAME)
 

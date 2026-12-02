@@ -1,18 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Opengl.cpp                                         :+:      :+:    :+:   */
+/*   VertexArrayObj.cpp                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 16:50:28 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/01 16:52:11 by acamargo         ###   ########.fr       */
+/*   Created: 2026/12/02 17:41:25 by acamargo          #+#    #+#             */
+/*   Updated: 2026/12/02 17:42:23 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <GL/gl.h>
+#include "VertexArrayObj.h"
 
-int	main()
+VertexArrayObj::VertexArrayObj()
+{}
+
+VertexArrayObj::~VertexArrayObj()
+{}
+
+VertexArrayObj::VertexArrayObj(const VertexArrayObj& other) : _id(other._id)
+{}
+
+GLuint&		VertexArrayObj::getId(void)
 {
-	glClear();
+	return this->_id;
 }
