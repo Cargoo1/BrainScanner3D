@@ -6,15 +6,14 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:45 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/02 17:40:10 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/03 16:07:52 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
 
 #include "Utils.h"
-#include "VertexArrayObj.h"
-#include "VertexBufferObj.h"
+#include "Object.h"
 
 #ifndef DEBUG
 #define DEBUG false
@@ -26,25 +25,36 @@ public:
 	class	RenderError : public std::exception
 	{
 	public:
-		RenderError(const char* error);
+		RenderError(const std::string& error_log);
 		virtual const char * what() const throw();
 	private:
-		const char*	_error;
+		std::string _error_log;
 	};
 	Render();
 	Render(Render const& other);
 	~Render();
-	void	run(void);
+	void	init(void);
 	GLFWwindow*	getWindow(void);
+	void	draw(void);
 private:
 	/*
 	 * GLFW
 	 */
-	GLFWwindow*							_win;
+	GLFWwindow*	_win;
 
 	//OpenGL
-	void								initWindow_(void);
-	void								initialize_objects_(void);
+	
+	GLuint	_program_obj;
+	std::vector<std::string>	_vertex_shaders;
+	std::vector<Object>	_objects;
+	std::vector<std::string>	_fragment_shaders;
+
+
+	void	initWindow_(void);
+	void	create_shaders_programs_(void);
+	void	create_graphics_pipeline_(void);
+	GLuint	compile_shader_(GLenum shader_type, const std::string& shader_source) const;
+	void	initialize_objects_(void);
 
 
 

@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:07:43 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/02 14:41:21 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/03 12:29:40 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,14 +19,15 @@ int	main()
 	Render	render;
 	try
 	{
-		render.run();
+		render.init();
 	} catch(Render::RenderError& e)
 	{
 		std::cerr << e.what() << '\n';
+		return 1;
 	}
 	while (!glfwWindowShouldClose(render.getWindow()))
 	{
-		glClear(GL_COLOR_BUFFER_BIT);
+		render.draw();
 		glfwSwapBuffers(render.getWindow());
 		glfwPollEvents();
 	}

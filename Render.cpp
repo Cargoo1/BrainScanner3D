@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:36 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/02 17:53:13 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/03 17:10:16 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,14 +23,14 @@ Render::~Render()
 	glfwTerminate();
 }
 
-Render::RenderError::RenderError(const char* error)
+Render::RenderError::RenderError(const std::string& error_log)
 {
-	this->_error = error;
+	this->_error_log = error_log;
 }
 
 const char*	Render::RenderError::what() const throw()
 {
-	return this->_error;
+	return this->_error_log.c_str();
 }
 
 GLFWwindow*	Render::getWindow(void)
@@ -38,16 +38,11 @@ GLFWwindow*	Render::getWindow(void)
 	return this->_win;
 }
 
-void	Render::run()
+void	Render::init()
 {
-	try
-	{
-		this->initWindow_();
-		this->initialize_objects_();
-	}catch (std::exception& e)
-	{
-		std::cerr << e.what() << '\n';
-	}
+	this->initWindow_();
+	this->initialize_objects_();
+	this->create_graphics_pipeline_();
 }
 
 void	Render::initWindow_()
@@ -71,36 +66,100 @@ void	Render::initialize_objects_(void)
 {
 	//Generating VBO
 	
-	VertexBufferObj	vbo;
-	VertexArrayObj	vao;
+
+	Object	triangle;
 	GLfloat	vertices[9] = {-0.5, 0.f, 0.f, 0.5f, 0.f, 0.f, 0.f, 0.5f, 0.f};
-	vbo.getObjData().insert(vbo.getObjData().begin(), vertices, vertices + 9);
-	glGenBuffers(1, &vbo.getId());
-	glBindBuffer(GL_ARRAY_BUFFER, vbo.getId());
-	glBufferData(GL_ARRAY_BUFFER,
-				vbo.getObjData().size() * sizeof(GLfloat),
-				vbo.getObjData().data(),
-				GL_STATIC_DRAW);
-	glGenVertexArrays(1, &vao.getId());
-	glBindVertexArray(vao.getId());
-	glEnableVertexAttribArray(0);
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 0, nullptr);
-
-
-
-
-	/*
-	try
-	{
-		this->create_vk_instance_();
-		if (DEBUG)
-	j		this->create_vk_debug_messenger_();
-	}catch (std::exception& e)
-	{
-		std::cerr << e.what() << '\n';
-	}
-	*/
+	GLfloat	color[9] = {1.0f, 0.f, 0.f, 0.0f, 1.0f, 0.f, 0.f, 0.0f, 1.0f};
+	triangle.create_vao(1);
+	triangle.create_vbo(2);
+	triangle.set_vbo_data(triangle.getBufferObjs()[0], &vertices, 9 * sizeof(GLfloat), GL_STATIC_DRAW);
+	triangle.set_vbo_data(triangle.getBufferObjs()[1], &color, 9 * sizeof(GLfloat), GL_STATIC_DRAW);
+	triangle.set_vertex_attrib(triangle.getVertexArrays()[0], triangle.getBufferObjs()[0], 0, 3, GL_FLOAT, GL_FALSE, 0, NULL);
+	triangle.set_vertex_attrib(triangle.getVertexArrays()[0], triangle.getBufferObjs()[1], 1, 3, GL_FLOAT, GL_FALSE, 0, NULL);
+	this->_objects.push_back(triangle);
 }
+
+GLuint	Render::compile_shader_(GLenum shader_type, const std::string& shader_source) const
+{
+	GLuint	shader_id = 0;
+	if (shader_type == GL_VERTEX_SHADER)
+		shader_id = glCreateShader(shader_type);
+	else if (shader_type == GL_FRAGMENT_SHADER)
+		shader_id = glCreateShader(shader_type);
+	if (shader_id == 0)
+		throw Render::RenderError("Could not compile the shader");
+	const char* src = shader_source.c_str();
+	glShaderSource(shader_id,
+					1,
+					&src,
+					nullptr);
+	glCompileShader(shader_id);
+	GLint	status = 0;
+	glGetShaderiv(shader_id, GL_COMPILE_STATUS, &status);
+	if (status == GL_FALSE)
+	{
+		std::string	error_log;
+		GLsizei	log_length = 0;
+		glGetShaderiv(shader_id, GL_INFO_LOG_LENGTH, &log_length);
+		error_log.reserve(static_cast<std::size_t>(log_length));
+		error_log.resize(static_cast<std::size_t>(log_length));
+		glGetShaderInfoLog(shader_id, error_log.size(), &log_length, error_log.data());
+		error_log = "Error : " + error_log;
+		glDeleteShader(shader_id);
+		throw RenderError(error_log);
+	}
+	return shader_id;
+}
+
+void	Render::create_shaders_programs_(void)
+{
+	for (std::size_t i = 0; i < this->_vertex_shaders.size() && i < this->_fragment_shaders.size(); ++i)
+	{
+		std::ifstream	vs_file(this->_vertex_shaders[i]);
+		std::ifstream	fs_file(this->_fragment_shaders[i]);
+		if (!vs_file.is_open())
+			throw RenderError("Error: Could not open vertex shader file");
+		if (!fs_file.is_open())
+			throw RenderError("Error: Could not open fragment shader file");
+
+		std::stringstream	vs_data;
+		std::stringstream	fs_data;
+		vs_data << vs_file.rdbuf();
+		fs_data << fs_file.rdbuf();
+		std::string	vertex_shader(vs_data.str());
+		std::string	fragment_shader(fs_data.str());
+		GLuint	vs_id = this->compile_shader_(GL_VERTEX_SHADER, vertex_shader);
+		GLuint	fs_id = this->compile_shader_(GL_FRAGMENT_SHADER, fragment_shader);
+		glAttachShader(this->_program_obj, vs_id);
+		glAttachShader(this->_program_obj, fs_id);
+		glLinkProgram(this->_program_obj);
+		glValidateProgram(this->_program_obj);
+		glDetachShader(this->_program_obj, vs_id);
+		glDeleteShader(vs_id);
+		glDetachShader(this->_program_obj, fs_id);
+		glDeleteShader(fs_id);
+	}
+}
+
+void	Render::create_graphics_pipeline_(void)
+{
+	this->_vertex_shaders.push_back("triangle_shader.vert");
+	this->_fragment_shaders.push_back("triangle_fragment_shader.frag");
+	this->_program_obj = glCreateProgram();
+	if (!this->_program_obj)
+		throw RenderError("Could not create program object");
+	this->create_shaders_programs_();
+}
+
+void	Render::draw(void)
+{
+	glViewport(0, 0, 800, 600);
+	glClear(GL_COLOR_BUFFER_BIT);
+	glBindVertexArray(this->_objects[0].getVertexArrays()[0]);
+	glUseProgram(this->_program_obj);
+	glDrawArrays(GL_TRIANGLES, 0, 3);
+}
+
 
 /*
 

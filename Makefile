@@ -1,10 +1,11 @@
 SRCS = main.cpp \
 	   Render.cpp \
-	   VertexArrayObj.cpp
+	   Object.cpp
 
 INCLUDES = Render.h \
 		   Utils.h \
-		   VertexArrayObj.h
+		   Object.h
+
 
 CFLAGS = -Wall -Werror -Wextra
 LINKFLAGS= -lglfw -lGL
