@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:39:24 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/03 17:07:34 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:33:17 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,15 +51,19 @@ void	Object::create_vbo(GLsizei n)
 }
 
 
-void	Object::set_vbo_data(GLuint buffer, void* data,
+void	Object::set_vbo_data(GLuint buffer,
+							GLuint array,
+							void* data,
 							GLsizeiptr size, GLenum usage)
 {
+	glBindVertexArray(array);
 	glBindBuffer(GL_ARRAY_BUFFER, buffer);
 	glBufferData(GL_ARRAY_BUFFER,
 				size,
 				data,
 				usage);
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	glBindVertexArray(0);
 }
 
 const std::vector<GLuint>&	Object::getBufferObjs(void)

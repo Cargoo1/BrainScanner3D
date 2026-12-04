@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:36 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/03 17:10:16 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:34:02 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,17 +65,18 @@ void	Render::initWindow_()
 void	Render::initialize_objects_(void)
 {
 	//Generating VBO
-	
-
 	Object	triangle;
-	GLfloat	vertices[9] = {-0.5, 0.f, 0.f, 0.5f, 0.f, 0.f, 0.f, 0.5f, 0.f};
-	GLfloat	color[9] = {1.0f, 0.f, 0.f, 0.0f, 1.0f, 0.f, 0.f, 0.0f, 1.0f};
+	GLfloat	vertex_attribs[18] = {-0.5, 0.f, 0.f, 1.0f, 0.f, 0.f,
+							0.5f, 0.f, 0.f, 0.0f, 1.f, 0.0f,
+							0.f, 0.5f, 0.f, 0.f, 0.f, 1.0f};
+//	GLfloat	color[9] = {1.0f, 0.f, 0.f, 0.0f, 1.0f, 0.f, 0.f, 0.0f, 1.0f};
 	triangle.create_vao(1);
-	triangle.create_vbo(2);
-	triangle.set_vbo_data(triangle.getBufferObjs()[0], &vertices, 9 * sizeof(GLfloat), GL_STATIC_DRAW);
-	triangle.set_vbo_data(triangle.getBufferObjs()[1], &color, 9 * sizeof(GLfloat), GL_STATIC_DRAW);
-	triangle.set_vertex_attrib(triangle.getVertexArrays()[0], triangle.getBufferObjs()[0], 0, 3, GL_FLOAT, GL_FALSE, 0, NULL);
-	triangle.set_vertex_attrib(triangle.getVertexArrays()[0], triangle.getBufferObjs()[1], 1, 3, GL_FLOAT, GL_FALSE, 0, NULL);
+	triangle.create_vbo(1);
+	triangle.set_vbo_data(triangle.getBufferObjs()[0], triangle.getVertexArrays()[0], &vertex_attribs, 18 * sizeof(GLfloat), GL_STATIC_DRAW);
+	triangle.set_vertex_attrib(triangle.getVertexArrays()[0], triangle.getBufferObjs()[0],
+							0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat), (void*)0);
+	triangle.set_vertex_attrib(triangle.getVertexArrays()[0], triangle.getBufferObjs()[0],
+							1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat), (void*)(3 * sizeof(GLfloat)));
 	this->_objects.push_back(triangle);
 }
 

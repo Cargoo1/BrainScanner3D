@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:19:22 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/03 15:57:13 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:33:36 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,9 @@ public:
 							GLenum type, GLboolean is_normalized,
 							GLsizei stride, void* offset);
 	void	create_vbo(GLsizei n);
-	void	set_vbo_data(GLuint buffer, void* data, GLsizeiptr size, GLenum usage);
+	void	set_vbo_data(GLuint buffer,
+						GLuint array,
+						void* data, GLsizeiptr size, GLenum usage);
 	const std::vector<GLuint>&	getBufferObjs(void);
 	const std::vector<GLuint>&	getVertexArrays(void);
 private:
