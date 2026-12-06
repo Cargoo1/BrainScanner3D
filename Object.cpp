@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:39:24 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/04 16:33:17 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/06 18:44:30 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,8 +46,25 @@ void	Object::set_vertex_attrib(GLuint array, GLuint buffer,
 
 void	Object::create_vbo(GLsizei n)
 {
-	this->_buffer_objs.resize(n);
+	this->_buffer_objs.resize(n, 0);
 	glGenBuffers(n, this->_buffer_objs.data());
+}
+
+void	Object::create_ebo(GLsizei n)
+{
+	this->_index_buffer.resize(n, 0);
+	glGenBuffers(n, this->_index_buffer.data());
+}
+
+void	Object::set_ebo_data(GLuint ebo,
+							GLuint array,
+							void*	data,
+							GLsizeiptr size, GLenum usage)
+{
+	glBindVertexArray(array);
+	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
+	glBufferData(GL_ELEMENT_ARRAY_BUFFER, size, data, usage);
+	glBindVertexArray(0);
 }
 
 
@@ -66,12 +83,17 @@ void	Object::set_vbo_data(GLuint buffer,
 	glBindVertexArray(0);
 }
 
-const std::vector<GLuint>&	Object::getBufferObjs(void)
+const std::vector<GLuint>&	Object::getVBO(void) const
 {
 	return this->_buffer_objs;
 }
 
-const std::vector<GLuint>&	Object::getVertexArrays(void)
+const std::vector<GLuint>&	Object::getVAO(void) const
 {
 	return this->_vertex_arrays;
+}
+
+const std::vector<GLuint>&	Object::getEOB(void) const
+{
+	return this->_index_buffer;
 }

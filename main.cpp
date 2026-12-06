@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:07:43 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/03 12:29:40 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/06 21:17:23 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,10 @@ int	main()
 	}
 	while (!glfwWindowShouldClose(render.getWindow()))
 	{
+		render.processInput();
 		render.draw();
-		glfwSwapBuffers(render.getWindow());
 		glfwPollEvents();
+		glfwSwapBuffers(render.getWindow());
 	}
 		return 0;
 }

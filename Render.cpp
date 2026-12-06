@@ -6,13 +6,14 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:36 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/04 16:34:02 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/06 21:21:30 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Render.h"
 
-Render::Render() : _win(NULL)
+Render::Render() : _win(NULL), _program_obj(0), _scale(1.f), _rotationX(1.f),
+					_rotationY(1.f), _rotationZ(1.f), _translation(1.f)
 {
 }
 
@@ -66,17 +67,33 @@ void	Render::initialize_objects_(void)
 {
 	//Generating VBO
 	Object	triangle;
-	GLfloat	vertex_attribs[18] = {-0.5, 0.f, 0.f, 1.0f, 0.f, 0.f,
-							0.5f, 0.f, 0.f, 0.0f, 1.f, 0.0f,
-							0.f, 0.5f, 0.f, 0.f, 0.f, 1.0f};
-//	GLfloat	color[9] = {1.0f, 0.f, 0.f, 0.0f, 1.0f, 0.f, 0.f, 0.0f, 1.0f};
+	std::vector<GLfloat> vertex_attribs = {-0.5, -0.5f, 0.f,  1.0f, 0.f, 0.f, // Position Color
+								   0.5f, -0.5f, 0.f, 0.0f, 1.0f, 0.0f,
+								   0.5f, 0.5f, 0.f,	0.f, 0.f, 1.0f,
+								   -0.5f, 0.5f, 0.f, 0.f, 0.f, 1.0f};
+	std::vector<GLuint>	indices = {0, 1, 3,
+									1, 2, 3};
 	triangle.create_vao(1);
 	triangle.create_vbo(1);
-	triangle.set_vbo_data(triangle.getBufferObjs()[0], triangle.getVertexArrays()[0], &vertex_attribs, 18 * sizeof(GLfloat), GL_STATIC_DRAW);
-	triangle.set_vertex_attrib(triangle.getVertexArrays()[0], triangle.getBufferObjs()[0],
-							0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat), (void*)0);
-	triangle.set_vertex_attrib(triangle.getVertexArrays()[0], triangle.getBufferObjs()[0],
-							1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat), (void*)(3 * sizeof(GLfloat)));
+	triangle.create_ebo(1);
+	GLCHECK(triangle.set_vbo_data(triangle.getVBO()[0],
+						triangle.getVAO()[0],
+						vertex_attribs.data(),
+						vertex_attribs.size() * sizeof(GLfloat),
+						GL_STATIC_DRAW);)
+	triangle.set_ebo_data(triangle.getEOB()[0],
+						triangle.getVAO()[0],
+						indices.data(),
+						indices.size() * sizeof(GLuint),
+						GL_STATIC_DRAW);
+	triangle.set_vertex_attrib(triangle.getVAO()[0],
+							triangle.getVBO()[0],
+							0, 3, GL_FLOAT, GL_FALSE,
+							6 * sizeof(GLfloat), (void*)0);
+	triangle.set_vertex_attrib(triangle.getVAO()[0],
+							triangle.getVBO()[0],
+							1, 3, GL_FLOAT, GL_FALSE,
+							6 * sizeof(GLfloat), (void*)(3 * sizeof(GLfloat)));
 	this->_objects.push_back(triangle);
 }
 
@@ -154,108 +171,20 @@ void	Render::create_graphics_pipeline_(void)
 
 void	Render::draw(void)
 {
+	GLint uniRotationZ = glGetUniformLocation(this->_program_obj, "rotationZ");
+	glUniformMatrix4fv(uniRotationZ, 1, GL_FALSE, glm::value_ptr(this->_rotationZ));
 	glViewport(0, 0, 800, 600);
 	glClear(GL_COLOR_BUFFER_BIT);
-	glBindVertexArray(this->_objects[0].getVertexArrays()[0]);
 	glUseProgram(this->_program_obj);
-	glDrawArrays(GL_TRIANGLES, 0, 3);
+	glBindVertexArray(this->_objects[0].getVAO()[0]);
+	glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
 }
 
-
-/*
-
-void	Render::create_vk_instance_(void)
+void	Render::processInput(void)
 {
-	uint32_t	version_api;
-	vkEnumerateInstanceVersion(&version_api);
-	version_api &= ~(0xFFFU);
-	vk::ApplicationInfo	app_info("Vulkan", version_api, "no engine", version_api, version_api);
-	 //	Creating the extensions that GLFW needs to work with vulkan
-	uint32_t	glfw_extension_count = 0;
-	const char**	glfw_extensions = glfwGetRequiredInstanceExtensions(&glfw_extension_count);
-	std::vector<const char*>	extensions(glfw_extensions, glfw_extensions + glfw_extension_count);
-	if (DEBUG)
+	if (glfwGetKey(this->_win, GLFW_KEY_RIGHT) == GLFW_PRESS)
 	{
-		for (const char* name : extensions)
-			std::cout << "glfw vulkan extensions: " << name << '\n';
+		this->_rotationZ = glm::rotate(this->_rotationZ, glm::radians(5.0f), glm::vec3(0.f, 0.f, 1.f));
 	}
-	std::vector<const char*>	validation_layers;
-	validation_layers.push_back("VK_LAYER_KHRONOS_validation");
-	if (!this->check_if_supported_(extensions, validation_layers, DEBUG))
-		throw Render::RenderError("Error: Extension or Validation Layer not supported");
-	extensions.push_back(vk::EXTDebugUtilsExtensionName);
-	 //Creating the vulkan instance
-	vk::InstanceCreateInfo	instance_info(vk::InstanceCreateFlags(),
-											&app_info,
-											static_cast<uint32_t>(validation_layers.size()), validation_layers.data(),
-											static_cast<uint32_t>(extensions.size()), extensions.data());
-	this->_vk_instance = vk::createInstance(instance_info);
-	this->_dldi = vk::detail::DispatchLoaderDynamic(this->_vk_instance, vkGetInstanceProcAddr);
 }
 
-VKAPI_ATTR vk::Bool32 VKAPI_CALL debugCallback(
-		vk::DebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
-		vk::DebugUtilsMessageTypeFlagsEXT messageType,
-		const vk::DebugUtilsMessengerCallbackDataEXT* pCallbackData,
-		void* pUserData)
-{
-	(void)pUserData;
-	if (messageSeverity | (vk::DebugUtilsMessageSeverityFlagBitsEXT::eError & vk::DebugUtilsMessageSeverityFlagBitsEXT::eWarning))
-		std::cerr << "validation layer: " << vk::to_string(messageType) << " message: " << pCallbackData->pMessage << '\n';
-	return vk::False;
-}
-
-void	Render::create_vk_debug_messenger_(void)
-{
-	vk::DebugUtilsMessengerCreateInfoEXT	create_info(
-			vk::DebugUtilsMessengerCreateFlagsEXT(),
-			vk::DebugUtilsMessageSeverityFlagBitsEXT::eWarning | vk::DebugUtilsMessageSeverityFlagBitsEXT::eError,
-			vk::DebugUtilsMessageTypeFlagBitsEXT::eGeneral | vk::DebugUtilsMessageTypeFlagBitsEXT::eValidation | vk::DebugUtilsMessageTypeFlagBitsEXT::ePerformance,
-			debugCallback,
-			nullptr
-			);
-	this->_debugMessenger = this->_vk_instance.createDebugUtilsMessengerEXT(create_info, nullptr, this->_dldi);
-}
-
-bool	Render::check_if_supported_(std::vector<const char*> const& extensions,
-									std::vector<const char*> const& validation_layers,
-									bool debug) const
-{
-	std::vector<vk::ExtensionProperties>	vulkan_extensions = vk::enumerateInstanceExtensionProperties();
-	if (debug)
-	{
-		for (vk::ExtensionProperties ext : vulkan_extensions)
-			std::cout << ext.extensionName << '\n';
-	}
-	for (const char* ext : extensions)
-	{
-		bool	found = false;
-		for (vk::ExtensionProperties vk_ext : vulkan_extensions)
-		{
-			if (std::strcmp(ext, vk_ext.extensionName) == 0)
-				found = true;
-		}
-		if (!found)
-			return false;
-	}
-	std::vector<vk::LayerProperties>	supp_layers = vk::enumerateInstanceLayerProperties();
-	if (debug)
-	{
-		for (vk::LayerProperties layer : supp_layers)
-			std::cout << layer.layerName << "\n";
-	}
-	for (const char* layer : validation_layers)
-	{
-		bool	found = false;
-		for (vk::LayerProperties supp_layer : supp_layers)
-
-		{
-			if (std::strcmp(layer, supp_layer.layerName) == 0)
-				found = true;
-		}
-		if (!found)
-			return false;
-	}
-	return true;
-}
-*/

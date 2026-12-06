@@ -1,0 +1,62 @@
+[
+ {
+  "directory": "/home/acamargo/42/trascendence",
+  "arguments": [
+   "c++",
+   "-Wall",
+   "-Werror",
+   "-Wextra",
+   "-I./glm/",
+   "-c",
+   "main.cpp",
+   "-o",
+   "main.o"
+  ],
+  "file": "main.cpp"
+ },
+ {
+  "directory": "/home/acamargo/42/trascendence",
+  "arguments": [
+   "c++",
+   "-Wall",
+   "-Werror",
+   "-Wextra",
+   "-I./glm/",
+   "-c",
+   "Render.cpp",
+   "-o",
+   "Render.o"
+  ],
+  "file": "Render.cpp"
+ },
+ {
+  "directory": "/home/acamargo/42/trascendence",
+  "arguments": [
+   "c++",
+   "-Wall",
+   "-Werror",
+   "-Wextra",
+   "-I./glm/",
+   "-c",
+   "Object.cpp",
+   "-o",
+   "Object.o"
+  ],
+  "file": "Object.cpp"
+ },
+ {
+  "directory": "/home/acamargo/42/trascendence",
+  "arguments": [
+   "c++",
+   "-Wall",
+   "-Werror",
+   "-Wextra",
+   "-I./glm/",
+   "-c",
+   "debug_utils.cpp",
+   "-o",
+   "debug_utils.o"
+  ],
+  "file": "debug_utils.cpp"
+ }
+]

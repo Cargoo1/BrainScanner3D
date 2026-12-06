@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:45 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/03 16:07:52 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/06 21:14:19 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,13 @@
 
 #include "Utils.h"
 #include "Object.h"
+#include "debug_utils.h"
 
-#ifndef DEBUG
-#define DEBUG false
+#ifdef DEBUG
+#else
+	#define DEBUG false
 #endif
+
 
 class	Render
 {
@@ -36,6 +39,7 @@ public:
 	void	init(void);
 	GLFWwindow*	getWindow(void);
 	void	draw(void);
+	void	processInput(void);
 private:
 	/*
 	 * GLFW
@@ -48,6 +52,11 @@ private:
 	std::vector<std::string>	_vertex_shaders;
 	std::vector<Object>	_objects;
 	std::vector<std::string>	_fragment_shaders;
+	glm::mat4	_scale;
+	glm::mat4	_rotationX;
+	glm::mat4	_rotationY;
+	glm::mat4	_rotationZ;
+	glm::mat4	_translation;
 
 
 	void	initWindow_(void);

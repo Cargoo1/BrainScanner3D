@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 15:00:41 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/03 10:51:57 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/06 21:05:53 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,3 +33,13 @@
 #include <iostream>
 
 #include <unistd.h>
+
+#include <glm/glm.hpp>
+
+#include <glm/ext/matrix_transform.hpp>
+
+#define GLM_ENABLE_EXPERIMENTAL
+
+#include <glm/gtx/string_cast.hpp>
+
+#include <glm/gtc/type_ptr.hpp>

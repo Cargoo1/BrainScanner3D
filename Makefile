@@ -1,13 +1,15 @@
 SRCS = main.cpp \
 	   Render.cpp \
-	   Object.cpp
+	   Object.cpp \
+	   debug_utils.cpp 
 
 INCLUDES = Render.h \
 		   Utils.h \
-		   Object.h
+		   Object.h \
+		   debug_utils.h
 
 
-CFLAGS = -Wall -Werror -Wextra
+CFLAGS = -Wall -Werror -Wextra -I./glm/
 LINKFLAGS= -lglfw -lGL
 CC = c++
 OBJS = ${SRCS:.cpp=.o}
