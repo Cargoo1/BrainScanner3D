@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:45 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/06 21:14:19 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/07 21:53:55 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,7 @@ private:
 
 	void	initWindow_(void);
 	void	create_shaders_programs_(void);
+	void	vertex_transformation_(void);
 	void	create_graphics_pipeline_(void);
 	GLuint	compile_shader_(GLenum shader_type, const std::string& shader_source) const;
 	void	initialize_objects_(void);
