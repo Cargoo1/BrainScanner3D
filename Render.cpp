@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:36 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/07 22:40:27 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:26:57 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,9 @@ void	Render::init()
 	this->initWindow_();
 	this->initialize_objects_();
 	this->create_graphics_pipeline_();
+	glEnable(GL_DEPTH_TEST);
+	glCullFace(GL_BACK);
+	this->vertex_transformation_();
 }
 
 void	Render::initWindow_()
@@ -67,12 +70,52 @@ void	Render::initialize_objects_(void)
 {
 	//Generating VBO
 	Object	triangle;
-	std::vector<GLfloat> vertex_attribs = {-0.5, -0.5f, 0.f,  1.0f, 0.f, 0.f, // Position Color
-								   0.5f, -0.5f, 0.f, 0.0f, 1.0f, 0.0f,
-								   0.5f, 0.5f, 0.f,	0.f, 0.f, 1.0f,
-								   -0.5f, 0.5f, 0.f, 0.f, 0.f, 1.0f};
-	std::vector<GLuint>	indices = {0, 1, 3,
-									1, 2, 3};
+	std::vector<GLfloat> vertex_attribs = {
+								   // X , Y , Z
+								   -0.5, -0.5f, 0.5f,  1.0f, 0.f, 0.f, // Position Color
+								   0.5f, -0.5f, 0.5f, 0.0f, 1.0f, 0.0f,
+								   0.5f, 0.5f, 0.5f,	0.f, 0.f, 1.0f,
+								   -0.5f, 0.5f, 0.5f, 0.f, 0.f, 1.0f,
+
+								   -0.5, -0.5f, 0.5f,  1.0f, 0.f, 0.f, // Position Color
+								   -0.5f, -0.5f, -0.5f, 0.0f, 1.0f, 0.0f,
+								   -0.5f, 0.5f, -0.5f,	0.f, 0.f, 1.0f,
+								   -0.5f, 0.5f, 0.5f, 0.f, 0.f, 1.0f,
+
+								   0.5, -0.5f, 0.5f,  1.0f, 0.f, 0.f, // Position Color
+								   0.5f, -0.5f, -0.5f, 0.0f, 1.0f, 0.0f,
+								   0.5f, 0.5f, -0.5f,	0.f, 0.f, 1.0f,
+								   0.5f, 0.5f, 0.5f, 0.f, 0.f, 1.0f,
+
+								   -0.5, -0.5f, -0.5f,  1.0f, 0.f, 0.f, // Position Color
+								   0.5f, -0.5f, -0.5f, 0.0f, 1.0f, 0.0f,
+								   0.5f, 0.5f, -0.5f,	0.f, 0.f, 1.0f,
+								   -0.5f, 0.5f, -0.5f, 0.f, 0.f, 1.0f,
+
+								   -0.5, 0.5f, 0.5f,  1.0f, 0.f, 0.f, // Position Color
+								   0.5f, 0.5f, 0.5f, 0.0f, 1.0f, 0.0f,
+								   0.5f, 0.5f, -0.5f,	0.f, 0.f, 1.0f,
+								   -0.5f, 0.5f, -0.5f, 0.f, 0.f, 1.0f,
+
+								   -0.5, -0.5f, 0.5f,  1.0f, 0.f, 0.f, // Position Color
+								   0.5f, -0.5f, 0.5f, 0.0f, 1.0f, 0.0f,
+								   0.5f, -0.5f, -0.5f,	0.f, 0.f, 1.0f,
+								   -0.5f, -0.5f, -0.5f, 0.f, 0.f, 1.0f,
+								   };
+	std::vector<GLuint>	indices = {
+									// Face 0 (e.g., Front)
+									0, 1, 2, 2, 3, 0,
+									// Face 1 (e.g., Back)
+									4, 5, 6, 6, 7, 4,
+									// Face 2 (e.g., Left)
+									8, 9, 10, 10, 11, 8,
+									// Face 3 (e.g., Right)
+									12, 13, 14, 14, 15, 12,
+									// Face 4 (e.g., Top)
+									16, 17, 18, 18, 19, 16, 
+									// Face 5 (e.g., Bottom)
+									20, 21, 22, 22, 23, 20
+								  };
 	triangle.create_vao(1);
 	triangle.create_vbo(1);
 	triangle.create_ebo(1);
@@ -172,45 +215,45 @@ void	Render::create_graphics_pipeline_(void)
 void	Render::vertex_transformation_(void)
 {
 	// Object space to World Space
-	glm::mat4	Object2WorldSpace(1.f);
-	this->_rotationX = glm::rotate(glm::mat4(1.f), glm::radians(-55.f),
-						glm::vec3(1.f, 0.f, 0.f));
+	this->_rotationY = glm::rotate(glm::mat4(1.f), glm::radians(55.f),
+						glm::vec3(0.f, 1.f, 0.f));
 	this->_translation = glm::translate(glm::mat4(1.f),
 						glm::vec3(0.f, 0.f, -3.f));
-	Object2WorldSpace = this->_translation * this->_rotationX;
-	std::cout << glm::to_string(Object2WorldSpace[0]) << '\n';
-	std::cout << glm::to_string(Object2WorldSpace[1]) << '\n';
-	std::cout << glm::to_string(Object2WorldSpace[2]) << '\n';
-	std::cout << glm::to_string(Object2WorldSpace[3]) << '\n';
+	this->_Object2WorldSpace = this->_translation * this->_scale * this->_rotationZ * this->_rotationY * this->_rotationX;
 	// World Space to Camera Space
-	glm::mat4	World2CameraSpace(1.f);
-	World2CameraSpace = glm::lookAt(glm::vec3(0.f), glm::vec3(0.f, 0.f, -2.f),
+	this->_World2CameraSpace = glm::lookAt(glm::vec3(0.f), glm::vec3(0.f, 0.f, -2.f),
 									glm::vec3(0.f, 1.f, 0.f));
 	// Camera Space 2 Clip Space
-	glm::mat4	PerspectiveProjection = glm::perspective(glm::radians(45.f),
-									800.f / 600.f, 0.1f, 100.f);
-	GLint uniObj2World = glGetUniformLocation(this->_program_obj, "Obj2World");
-	glUniformMatrix4fv(uniObj2World, 1, GL_FALSE, glm::value_ptr(Object2WorldSpace));
-	GLint uniWorld2Camera = glGetUniformLocation(this->_program_obj, "World2Camera");
-	glUniformMatrix4fv(uniWorld2Camera, 1, GL_FALSE, glm::value_ptr(World2CameraSpace));
-	GLint uniPerspectiveP = glGetUniformLocation(this->_program_obj, "PerspectiveP");
-	glUniformMatrix4fv(uniPerspectiveP, 1, GL_FALSE, glm::value_ptr(PerspectiveProjection));
+	this->_PerspectiveProjection = glm::perspective(glm::radians(45.f),
+									800.f / 600.f, 1.f, 100.f);
 }
 
 void	Render::draw(void)
 {
 	glViewport(0, 0, 800, 600);
-	glClear(GL_COLOR_BUFFER_BIT);
+	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	glUseProgram(this->_program_obj);
-	this->vertex_transformation_();
+	GLint uniObj2World = glGetUniformLocation(this->_program_obj, "Obj2World");
+	glUniformMatrix4fv(uniObj2World, 1, GL_FALSE, glm::value_ptr(this->_Object2WorldSpace));
+	GLint uniWorld2Camera = glGetUniformLocation(this->_program_obj, "World2Camera");
+	glUniformMatrix4fv(uniWorld2Camera, 1, GL_FALSE, glm::value_ptr(this->_World2CameraSpace));
+	GLint uniPerspectiveP = glGetUniformLocation(this->_program_obj, "PerspectiveP");
+	glUniformMatrix4fv(uniPerspectiveP, 1, GL_FALSE, glm::value_ptr(this->_PerspectiveProjection));
 	glBindVertexArray(this->_objects[0].getVAO()[0]);
-	glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+	glDrawElements(GL_TRIANGLES, 36, GL_UNSIGNED_INT, nullptr);
 }
 
 void	Render::processInput(void)
 {
 	if (glfwGetKey(this->_win, GLFW_KEY_RIGHT) == GLFW_PRESS)
 	{
+		this->_rotationY = glm::rotate(this->_rotationY, glm::radians(1.f), glm::vec3(0.f, 1.f, 0.f));
+		this->_Object2WorldSpace = this->_translation * this->_scale * this->_rotationZ * this->_rotationY * this->_rotationX;
+	}
+	else if (glfwGetKey(this->_win, GLFW_KEY_UP) == GLFW_PRESS)
+	{
+		this->_rotationX *= glm::rotate(glm::mat4(1.f), glm::radians(1.f), glm::vec3(1.f,0.f,0.f));
+		this->_Object2WorldSpace = this->_translation * this->_scale * this->_rotationZ * this->_rotationY * this->_rotationX;
 	}
 }
 

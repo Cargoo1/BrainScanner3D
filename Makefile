@@ -10,7 +10,7 @@ INCLUDES = Render.h \
 
 
 CFLAGS = -Wall -Werror -Wextra -I./glm/
-LINKFLAGS= -lglfw -lGL
+LINKFLAGS= -lglfw -lGL -ldl
 CC = c++
 OBJS = ${SRCS:.cpp=.o}
 RM = rm -f

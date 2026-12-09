@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:45 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/07 21:53:55 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:54:03 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,9 @@ private:
 	glm::mat4	_rotationY;
 	glm::mat4	_rotationZ;
 	glm::mat4	_translation;
+	glm::mat4	_Object2WorldSpace;
+	glm::mat4	_World2CameraSpace;
+	glm::mat4	_PerspectiveProjection;
 
 
 	void	initWindow_(void);
