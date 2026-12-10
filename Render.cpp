@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:36 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/09 16:26:57 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/10 15:10:46 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -250,9 +250,9 @@ void	Render::processInput(void)
 		this->_rotationY = glm::rotate(this->_rotationY, glm::radians(1.f), glm::vec3(0.f, 1.f, 0.f));
 		this->_Object2WorldSpace = this->_translation * this->_scale * this->_rotationZ * this->_rotationY * this->_rotationX;
 	}
-	else if (glfwGetKey(this->_win, GLFW_KEY_UP) == GLFW_PRESS)
+	if (glfwGetKey(this->_win, GLFW_KEY_UP) == GLFW_PRESS)
 	{
-		this->_rotationX *= glm::rotate(glm::mat4(1.f), glm::radians(1.f), glm::vec3(1.f,0.f,0.f));
+		this->_rotationX *= glm::rotate(glm::mat4(1.f), glm::radians(-1.f), glm::vec3(1.f,0.f,0.f));
 		this->_Object2WorldSpace = this->_translation * this->_scale * this->_rotationZ * this->_rotationY * this->_rotationX;
 	}
 }
