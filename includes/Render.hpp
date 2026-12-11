@@ -1,20 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Render.h                                           :+:      :+:    :+:   */
+/*   Render.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:45 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/09 15:54:03 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/11 21:10:04 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
 
-#include "Utils.h"
-#include "Object.h"
-#include "debug_utils.h"
+#include <Utils.hpp>
+#include <Object.hpp>
+#include <debug_utils.hpp>
+#include <Camera.hpp>
 
 #ifdef DEBUG
 #else
@@ -39,7 +40,7 @@ public:
 	void	init(void);
 	GLFWwindow*	getWindow(void);
 	void	draw(void);
-	void	processInput(void);
+	void	processInput(float delta_time);
 private:
 	/*
 	 * GLFW
@@ -52,6 +53,7 @@ private:
 	std::vector<std::string>	_vertex_shaders;
 	std::vector<Object>	_objects;
 	std::vector<std::string>	_fragment_shaders;
+	Camera		_camera;
 	glm::mat4	_scale;
 	glm::mat4	_rotationX;
 	glm::mat4	_rotationY;

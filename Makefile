@@ -1,15 +1,19 @@
 SRCS = main.cpp \
 	   Render.cpp \
 	   Object.cpp \
-	   debug_utils.cpp 
+	   debug_utils.cpp \
+	   Camera.cpp
 
-INCLUDES = Render.h \
-		   Utils.h \
-		   Object.h \
-		   debug_utils.h
+INCLDS_DIR = ./includes
+
+INCLUDES = $(INCLDS_DIR)/Render.hpp \
+		   $(INCLDS_DIR)/Utils.hpp \
+		   $(INCLDS_DIR)/Object.hpp \
+		   $(INCLDS_DIR)/debug_utils.hpp \
+		   $(INCLDS_DIR)/Camera.hpp
 
 
-CFLAGS = -Wall -Werror -Wextra -I./glm/
+CFLAGS = -Wall -Werror -Wextra -I./glm/ -I$(INCLDS_DIR)/
 LINKFLAGS= -lglfw -lGL -ldl
 CC = c++
 OBJS = ${SRCS:.cpp=.o}

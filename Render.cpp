@@ -6,19 +6,21 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:36 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/10 15:10:46 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/11 23:04:43 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "Render.h"
+#include <Render.hpp>
 
-Render::Render() : _win(NULL), _program_obj(0), _scale(1.f), _rotationX(1.f),
+Render::Render() : _win(NULL), _program_obj(0), _camera(glm::vec3(0.f, 1.f, 0.f),
+					glm::vec3(0.f, 0.f, 2.f)), _scale(1.f), _rotationX(1.f),
 					_rotationY(1.f), _rotationZ(1.f), _translation(1.f)
 {
 }
 
 Render::~Render()
 {
+	// DELETE BUFFERS
 	if (this->_win)
 		glfwDestroyWindow(this->_win);
 	glfwTerminate();
@@ -45,6 +47,7 @@ void	Render::init()
 	this->initialize_objects_();
 	this->create_graphics_pipeline_();
 	glEnable(GL_DEPTH_TEST);
+	glEnable(GL_CULL_FACE);
 	glCullFace(GL_BACK);
 	this->vertex_transformation_();
 }
@@ -60,10 +63,13 @@ void	Render::initWindow_()
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
 	glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
-	this->_win = glfwCreateWindow(800, 600, "test", NULL, NULL);
+	this->_win = glfwCreateWindow(WIN_WIDTH, WIN_HEIGHT, "test", NULL, NULL);
 	if (!this->_win)
 		throw RenderError("Failed creating window");
 	glfwMakeContextCurrent(this->_win);
+	//glfwSetInputMode(this->_win, GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
+	glfwSetInputMode(this->_win, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+	glfwSetCursorPos(this->_win, (double)WIN_WIDTH / 2.0, (double)WIN_HEIGHT / 2.0);
 }
 
 void	Render::initialize_objects_(void)
@@ -77,44 +83,44 @@ void	Render::initialize_objects_(void)
 								   0.5f, 0.5f, 0.5f,	0.f, 0.f, 1.0f,
 								   -0.5f, 0.5f, 0.5f, 0.f, 0.f, 1.0f,
 
-								   -0.5, -0.5f, 0.5f,  1.0f, 0.f, 0.f, // Position Color
-								   -0.5f, -0.5f, -0.5f, 0.0f, 1.0f, 0.0f,
-								   -0.5f, 0.5f, -0.5f,	0.f, 0.f, 1.0f,
-								   -0.5f, 0.5f, 0.5f, 0.f, 0.f, 1.0f,
+								   -0.5f, -0.5f, -0.5f, 0.0f, 1.0f, 0.0f, // 4
+								   -0.5, -0.5f, 0.5f,  1.0f, 0.f, 0.f, // Position Color // 5
+								   -0.5f, 0.5f, -0.5f,	0.f, 0.f, 1.0f, // 6
+								   -0.5f, 0.5f, 0.5f, 0.f, 0.f, 1.0f, // 7
 
-								   0.5, -0.5f, 0.5f,  1.0f, 0.f, 0.f, // Position Color
+								   0.5, -0.5f, 0.5f,  1.0f, 0.f, 0.f, // Position Color 8
 								   0.5f, -0.5f, -0.5f, 0.0f, 1.0f, 0.0f,
-								   0.5f, 0.5f, -0.5f,	0.f, 0.f, 1.0f,
 								   0.5f, 0.5f, 0.5f, 0.f, 0.f, 1.0f,
+								   0.5f, 0.5f, -0.5f,	0.f, 0.f, 1.0f,
 
 								   -0.5, -0.5f, -0.5f,  1.0f, 0.f, 0.f, // Position Color
 								   0.5f, -0.5f, -0.5f, 0.0f, 1.0f, 0.0f,
-								   0.5f, 0.5f, -0.5f,	0.f, 0.f, 1.0f,
 								   -0.5f, 0.5f, -0.5f, 0.f, 0.f, 1.0f,
+								   0.5f, 0.5f, -0.5f,	0.f, 0.f, 1.0f,
 
-								   -0.5, 0.5f, 0.5f,  1.0f, 0.f, 0.f, // Position Color
+								   -0.5f, 0.5f, 0.5f,  1.0f, 0.f, 0.f, // Position Color
 								   0.5f, 0.5f, 0.5f, 0.0f, 1.0f, 0.0f,
-								   0.5f, 0.5f, -0.5f,	0.f, 0.f, 1.0f,
-								   -0.5f, 0.5f, -0.5f, 0.f, 0.f, 1.0f,
+								   -0.5f, 0.5f, -0.5f,	0.f, 0.f, 1.0f,
+								   0.5f, 0.5f, -0.5f, 0.f, 0.f, 1.0f,
 
 								   -0.5, -0.5f, 0.5f,  1.0f, 0.f, 0.f, // Position Color
 								   0.5f, -0.5f, 0.5f, 0.0f, 1.0f, 0.0f,
-								   0.5f, -0.5f, -0.5f,	0.f, 0.f, 1.0f,
-								   -0.5f, -0.5f, -0.5f, 0.f, 0.f, 1.0f,
+								   -0.5f, -0.5f, -0.5f,	0.f, 0.f, 1.0f,
+								   0.5f, -0.5f, -0.5f, 0.f, 0.f, 1.0f,
 								   };
 	std::vector<GLuint>	indices = {
 									// Face 0 (e.g., Front)
 									0, 1, 2, 2, 3, 0,
-									// Face 1 (e.g., Back)
-									4, 5, 6, 6, 7, 4,
-									// Face 2 (e.g., Left)
-									8, 9, 10, 10, 11, 8,
-									// Face 3 (e.g., Right)
-									12, 13, 14, 14, 15, 12,
+									// Face 1 (e.g., left)
+									4, 5, 6, 6, 5, 7,
+									// Face 2 (e.g., right)
+									8, 9, 10, 10, 9, 11,
+									// Face 3 (e.g., back)
+									13, 12, 14, 14, 15, 13,
 									// Face 4 (e.g., Top)
-									16, 17, 18, 18, 19, 16, 
+									16, 17, 18, 18, 17, 19, 
 									// Face 5 (e.g., Bottom)
-									20, 21, 22, 22, 23, 20
+									21, 20, 22, 22, 23, 21
 								  };
 	triangle.create_vao(1);
 	triangle.create_vbo(1);
@@ -215,14 +221,14 @@ void	Render::create_graphics_pipeline_(void)
 void	Render::vertex_transformation_(void)
 {
 	// Object space to World Space
-	this->_rotationY = glm::rotate(glm::mat4(1.f), glm::radians(55.f),
+	this->_rotationY = glm::rotate(glm::mat4(1.f), glm::radians(0.f),
 						glm::vec3(0.f, 1.f, 0.f));
 	this->_translation = glm::translate(glm::mat4(1.f),
 						glm::vec3(0.f, 0.f, -3.f));
 	this->_Object2WorldSpace = this->_translation * this->_scale * this->_rotationZ * this->_rotationY * this->_rotationX;
 	// World Space to Camera Space
-	this->_World2CameraSpace = glm::lookAt(glm::vec3(0.f), glm::vec3(0.f, 0.f, -2.f),
-									glm::vec3(0.f, 1.f, 0.f));
+	this->_World2CameraSpace = glm::lookAt(this->_camera.getPositon(), this->_camera.getPositon() + this->_camera.getForwardDirection(),
+									this->_camera.getUp());
 	// Camera Space 2 Clip Space
 	this->_PerspectiveProjection = glm::perspective(glm::radians(45.f),
 									800.f / 600.f, 1.f, 100.f);
@@ -243,17 +249,50 @@ void	Render::draw(void)
 	glDrawElements(GL_TRIANGLES, 36, GL_UNSIGNED_INT, nullptr);
 }
 
-void	Render::processInput(void)
+void	Render::processInput(float delta_time)
 {
-	if (glfwGetKey(this->_win, GLFW_KEY_RIGHT) == GLFW_PRESS)
+	Camera&		render_camera = this->_camera;
+	double		x_cursor_pos = 0.0;
+	double		y_cursor_pos = 0.0;
+	bool		moved = false;
+	glfwGetCursorPos(this->_win, &x_cursor_pos, &y_cursor_pos);
+	double		delta_x = x_cursor_pos - render_camera.getLastCursorPos().x;
+	double		delta_y = y_cursor_pos - render_camera.getLastCursorPos().y;
+	render_camera.setRightDirection(glm::cross(render_camera.getForwardDirection(), render_camera.getUp()));
+	render_camera.setLastCursorPos(glm::vec2(x_cursor_pos, y_cursor_pos));
+	if (!(IS_ZERO(std::fabs(delta_x))) ||
+		!(IS_ZERO(std::fabs(delta_y))))
 	{
-		this->_rotationY = glm::rotate(this->_rotationY, glm::radians(1.f), glm::vec3(0.f, 1.f, 0.f));
-		this->_Object2WorldSpace = this->_translation * this->_scale * this->_rotationZ * this->_rotationY * this->_rotationX;
+		std::cout << "delta mouse pos : " << delta_x << ", " << delta_y << '\n';
+		glm::quat	yaw = glm::angleAxis((float)-delta_x * 0.003f, render_camera.getUp());
+		glm::quat	pitch = glm::angleAxis((float)-delta_y * 0.003f, render_camera.getRightDirection());
+		glm::quat	q = glm::normalize(glm::cross(pitch, yaw));
+		render_camera.setForwardDir(glm::rotate(q, render_camera.getForwardDirection()));
+		moved = true;
 	}
-	if (glfwGetKey(this->_win, GLFW_KEY_UP) == GLFW_PRESS)
+
+	if (glfwGetKey(this->_win, GLFW_KEY_W) == GLFW_PRESS)
 	{
-		this->_rotationX *= glm::rotate(glm::mat4(1.f), glm::radians(-1.f), glm::vec3(1.f,0.f,0.f));
-		this->_Object2WorldSpace = this->_translation * this->_scale * this->_rotationZ * this->_rotationY * this->_rotationX;
+		std::cout << delta_time << '\n';
+		this->_camera.UpdatePosition(delta_time, Camera::FORWARD, render_camera.getRightDirection());
+		moved = true;
 	}
+	if (glfwGetKey(this->_win, GLFW_KEY_S) == GLFW_PRESS)
+	{
+		this->_camera.UpdatePosition(delta_time, Camera::BACKWARDS, render_camera.getRightDirection());
+		moved = true;
+	}
+	if (glfwGetKey(this->_win, GLFW_KEY_A) == GLFW_PRESS)
+	{
+		this->_camera.UpdatePosition(delta_time, Camera::LEFT, render_camera.getRightDirection());
+		moved = true;
+	}
+	if (glfwGetKey(this->_win, GLFW_KEY_D) == GLFW_PRESS)
+	{
+		this->_camera.UpdatePosition(delta_time, Camera::RIGHT, render_camera.getRightDirection());
+		moved = true;
+	}
+	if (moved)
+		this->_World2CameraSpace = glm::lookAt(render_camera.getPositon(), render_camera.getPositon() + render_camera.getForwardDirection(), render_camera.getUp());
 }
 
