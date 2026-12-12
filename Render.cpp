@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:36 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/11 23:04:43 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/12 19:25:42 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ Render::Render() : _win(NULL), _program_obj(0), _camera(glm::vec3(0.f, 1.f, 0.f)
 Render::~Render()
 {
 	// DELETE BUFFERS
+
 	if (this->_win)
 		glfwDestroyWindow(this->_win);
 	glfwTerminate();
