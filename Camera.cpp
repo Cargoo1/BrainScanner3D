@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 14:41:53 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/11 22:34:21 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/13 23:18:01 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 Camera::Camera(const glm::vec3& up, const glm::vec3& position) :
 			_position(position), _forward_direction(0.f, 0.f, -1.f), _up(up),
 			_last_cursor_pos((double)WIN_WIDTH / 2.0, (double)WIN_HEIGHT / 2.0)
+
 {
 	this->_right_direction = glm::cross(this->_forward_direction, this->_up);
 }
