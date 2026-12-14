@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:45 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/11 21:10:04 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:20:17 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,7 @@ private:
 	glm::mat4	_rotationX;
 	glm::mat4	_rotationY;
 	glm::mat4	_rotationZ;
+	glm::mat4	_rotation;
 	glm::mat4	_translation;
 	glm::mat4	_Object2WorldSpace;
 	glm::mat4	_World2CameraSpace;

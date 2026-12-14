@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:36 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/12 19:25:42 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/14 18:11:31 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 Render::Render() : _win(NULL), _program_obj(0), _camera(glm::vec3(0.f, 1.f, 0.f),
 					glm::vec3(0.f, 0.f, 2.f)), _scale(1.f), _rotationX(1.f),
-					_rotationY(1.f), _rotationZ(1.f), _translation(1.f)
+					_rotationY(1.f), _rotationZ(1.f), _rotation(1.f), _translation(1.f)
 {
 }
 
@@ -69,7 +69,7 @@ void	Render::initWindow_()
 		throw RenderError("Failed creating window");
 	glfwMakeContextCurrent(this->_win);
 	//glfwSetInputMode(this->_win, GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
-	glfwSetInputMode(this->_win, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+	//glfwSetInputMode(this->_win, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 	glfwSetCursorPos(this->_win, (double)WIN_WIDTH / 2.0, (double)WIN_HEIGHT / 2.0);
 }
 
@@ -253,25 +253,29 @@ void	Render::draw(void)
 void	Render::processInput(float delta_time)
 {
 	Camera&		render_camera = this->_camera;
-	double		x_cursor_pos = 0.0;
-	double		y_cursor_pos = 0.0;
 	bool		moved = false;
+	glm::mat4	rotation(1.f);
+	double		y_cursor_pos = 0.0;
+	double		x_cursor_pos = 0.0;
 	glfwGetCursorPos(this->_win, &x_cursor_pos, &y_cursor_pos);
-	double		delta_x = x_cursor_pos - render_camera.getLastCursorPos().x;
-	double		delta_y = y_cursor_pos - render_camera.getLastCursorPos().y;
-	render_camera.setRightDirection(glm::cross(render_camera.getForwardDirection(), render_camera.getUp()));
-	render_camera.setLastCursorPos(glm::vec2(x_cursor_pos, y_cursor_pos));
-	if (!(IS_ZERO(std::fabs(delta_x))) ||
-		!(IS_ZERO(std::fabs(delta_y))))
+	if (glfwGetMouseButton(this->_win, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS)
 	{
-		std::cout << "delta mouse pos : " << delta_x << ", " << delta_y << '\n';
-		glm::quat	yaw = glm::angleAxis((float)-delta_x * 0.003f, render_camera.getUp());
-		glm::quat	pitch = glm::angleAxis((float)-delta_y * 0.003f, render_camera.getRightDirection());
-		glm::quat	q = glm::normalize(glm::cross(pitch, yaw));
-		render_camera.setForwardDir(glm::rotate(q, render_camera.getForwardDirection()));
-		moved = true;
-	}
+		double		delta_x = (x_cursor_pos - render_camera.getLastCursorPos().x) * 0.003f;
+		double		delta_y = (y_cursor_pos - render_camera.getLastCursorPos().y) * 0.003f;
+		if (!(IS_ZERO(std::fabs(delta_x))) ||
+				!(IS_ZERO(std::fabs(delta_y))))
+		{
+			std::cout << "delta mouse pos : " << delta_x << ", " << delta_y << '\n';
+			glm::quat	yaw = glm::angleAxis((float)delta_x, glm::vec3(0.f, 1.f, 0.f));
+			glm::quat	pitch = glm::angleAxis((float)delta_y , glm::vec3(1.0f, 0.f, 0.f));
+			glm::quat	q = glm::normalize(pitch * yaw);
+			rotation = glm::mat4_cast(q);
+			this->_rotation = rotation * this->_rotation;
+			moved = true;
+		}
 
+	}
+	render_camera.setLastCursorPos(glm::vec2(x_cursor_pos, y_cursor_pos));
 	if (glfwGetKey(this->_win, GLFW_KEY_W) == GLFW_PRESS)
 	{
 		std::cout << delta_time << '\n';
@@ -294,6 +298,9 @@ void	Render::processInput(float delta_time)
 		moved = true;
 	}
 	if (moved)
+	{
+		this->_Object2WorldSpace = this->_translation * this->_scale * this->_rotation;
 		this->_World2CameraSpace = glm::lookAt(render_camera.getPositon(), render_camera.getPositon() + render_camera.getForwardDirection(), render_camera.getUp());
+	}
 }
 
