@@ -6,14 +6,14 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:45 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/14 17:20:17 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:17:00 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
 
 #include <Utils.hpp>
-#include <Object.hpp>
+#include <Mesh.hpp>
 #include <debug_utils.hpp>
 #include <Camera.hpp>
 
@@ -26,14 +26,6 @@
 class	Render
 {
 public:
-	class	RenderError : public std::exception
-	{
-	public:
-		RenderError(const std::string& error_log);
-		virtual const char * what() const throw();
-	private:
-		std::string _error_log;
-	};
 	Render();
 	Render(Render const& other);
 	~Render();
@@ -51,7 +43,7 @@ private:
 	
 	GLuint	_program_obj;
 	std::vector<std::string>	_vertex_shaders;
-	std::vector<Object>	_objects;
+	std::vector<Mesh>	_objects;
 	std::vector<std::string>	_fragment_shaders;
 	Camera		_camera;
 	glm::mat4	_scale;
@@ -72,15 +64,4 @@ private:
 	GLuint	compile_shader_(GLenum shader_type, const std::string& shader_source) const;
 	void	initialize_objects_(void);
 
-
-
-	/*
-	 * Vulkan
-	 */
-	//bool								check_if_supported_(std::vector<const char*> const&, std::vector<const char*> const&, bool) const;
-	//void								create_vk_instance_(void);
-	//void								create_vk_debug_messenger_();
-	//vk::Instance						_vk_instance;
-	//vk::detail::DispatchLoaderDynamic	_dldi;
-	//vk::DebugUtilsMessengerEXT			_debugMessenger;
 };

@@ -6,11 +6,17 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:07:43 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/11 16:18:01 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:56:44 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "./includes/Render.hpp"
+
+#define TINYOBJ_LOADER_C_IMPLEMENTATION
+
+#include <tiny_obj_loader.h>
+
+
 #include <GLFW/glfw3.h>
 
 

@@ -1,6 +1,6 @@
 SRCS = main.cpp \
 	   Render.cpp \
-	   Object.cpp \
+	   Mesh.cpp \
 	   debug_utils.cpp \
 	   Camera.cpp
 
@@ -8,7 +8,7 @@ INCLDS_DIR = ./includes
 
 INCLUDES = $(INCLDS_DIR)/Render.hpp \
 		   $(INCLDS_DIR)/Utils.hpp \
-		   $(INCLDS_DIR)/Object.hpp \
+		   $(INCLDS_DIR)/Mesh.hpp \
 		   $(INCLDS_DIR)/debug_utils.hpp \
 		   $(INCLDS_DIR)/Camera.hpp
 

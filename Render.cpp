@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:36 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/14 18:11:31 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:09:37 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,16 +25,6 @@ Render::~Render()
 	if (this->_win)
 		glfwDestroyWindow(this->_win);
 	glfwTerminate();
-}
-
-Render::RenderError::RenderError(const std::string& error_log)
-{
-	this->_error_log = error_log;
-}
-
-const char*	Render::RenderError::what() const throw()
-{
-	return this->_error_log.c_str();
 }
 
 GLFWwindow*	Render::getWindow(void)
@@ -75,8 +65,9 @@ void	Render::initWindow_()
 
 void	Render::initialize_objects_(void)
 {
+	/*
 	//Generating VBO
-	Object	triangle;
+	Mesh	triangle;
 	std::vector<GLfloat> vertex_attribs = {
 								   // X , Y , Z
 								   -0.5, -0.5f, 0.5f,  1.0f, 0.f, 0.f, // Position Color
@@ -145,6 +136,7 @@ void	Render::initialize_objects_(void)
 							1, 3, GL_FLOAT, GL_FALSE,
 							6 * sizeof(GLfloat), (void*)(3 * sizeof(GLfloat)));
 	this->_objects.push_back(triangle);
+	*/
 }
 
 GLuint	Render::compile_shader_(GLenum shader_type, const std::string& shader_source) const
@@ -155,7 +147,7 @@ GLuint	Render::compile_shader_(GLenum shader_type, const std::string& shader_sou
 	else if (shader_type == GL_FRAGMENT_SHADER)
 		shader_id = glCreateShader(shader_type);
 	if (shader_id == 0)
-		throw Render::RenderError("Could not compile the shader");
+		throw RenderError("Could not compile the shader");
 	const char* src = shader_source.c_str();
 	glShaderSource(shader_id,
 					1,
@@ -246,7 +238,7 @@ void	Render::draw(void)
 	glUniformMatrix4fv(uniWorld2Camera, 1, GL_FALSE, glm::value_ptr(this->_World2CameraSpace));
 	GLint uniPerspectiveP = glGetUniformLocation(this->_program_obj, "PerspectiveP");
 	glUniformMatrix4fv(uniPerspectiveP, 1, GL_FALSE, glm::value_ptr(this->_PerspectiveProjection));
-	glBindVertexArray(this->_objects[0].getVAO()[0]);
+	//glBindVertexArray(this->_objects[0].getVAO()[0]);
 	glDrawElements(GL_TRIANGLES, 36, GL_UNSIGNED_INT, nullptr);
 }
 

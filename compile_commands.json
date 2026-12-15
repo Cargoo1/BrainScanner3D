@@ -41,11 +41,11 @@
    "-I./glm/",
    "-I./includes/",
    "-c",
-   "Object.cpp",
+   "debug_utils.cpp",
    "-o",
-   "Object.o"
+   "debug_utils.o"
   ],
-  "file": "Object.cpp"
+  "file": "debug_utils.cpp"
  },
  {
   "directory": "/home/acamargo/42/trascendence",
@@ -57,10 +57,26 @@
    "-I./glm/",
    "-I./includes/",
    "-c",
-   "debug_utils.cpp",
+   "Mesh.cpp",
    "-o",
-   "debug_utils.o"
+   "Mesh.o"
   ],
-  "file": "debug_utils.cpp"
+  "file": "Mesh.cpp"
+ },
+ {
+  "directory": "/home/acamargo/42/trascendence",
+  "arguments": [
+   "c++",
+   "-Wall",
+   "-Werror",
+   "-Wextra",
+   "-I./glm/",
+   "-I./includes/",
+   "-c",
+   "Camera.cpp",
+   "-o",
+   "Camera.o"
+  ],
+  "file": "Camera.cpp"
  }
 ]

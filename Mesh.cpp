@@ -1,38 +1,39 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Object.cpp                                         :+:      :+:    :+:   */
+/*   Mesh.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:39:24 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/11 14:38:55 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:48:52 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <Object.hpp>
+#include <Mesh.hpp>
 
-Object::Object()
-{
-}
-
-Object::Object(const Object& other) : _vertex_arrays(other._vertex_arrays),
-									_buffer_objs(other._buffer_objs)
+Mesh::Mesh(const std::vector<Vertex>& mesh_vertices,
+		const std::vector<GLuint>& mesh_indices) : vertices(mesh_vertices), indices(mesh_indices)
 {
 
 }
 
-Object::~Object()
+Mesh::Mesh(const Mesh& other) : vertices(other.vertices), indices(other.indices),
+								_VAO(other._VAO),
+								_VBO(other._VBO)
 {
 
 }
-void	Object::create_vao(GLsizei n)
+
+Mesh::~Mesh()
 {
-	std::size_t	last_element = this->_vertex_arrays.size();
-	this->_vertex_arrays.resize(n, 0);
-	glGenVertexArrays(n, &this->_vertex_arrays.data()[last_element]);
+
 }
-void	Object::set_vertex_attrib(GLuint array, GLuint buffer,
+void	Mesh::create_vao(GLsizei n)
+{
+	glGenVertexArrays(n, &this->_VAO);
+}
+void	Mesh::set_vertex_attrib(GLuint array, GLuint buffer,
 		GLuint index, GLint size, GLenum type,
 		GLboolean is_normalized,
 		GLsizei stride, void* offset)
@@ -44,19 +45,17 @@ void	Object::set_vertex_attrib(GLuint array, GLuint buffer,
 	glBindVertexArray(0);
 }
 
-void	Object::create_vbo(GLsizei n)
+void	Mesh::create_vbo(GLsizei n)
 {
-	this->_buffer_objs.resize(n, 0);
-	glGenBuffers(n, this->_buffer_objs.data());
+	glGenBuffers(n, &this->_VBO);
 }
 
-void	Object::create_ebo(GLsizei n)
+void	Mesh::create_ebo(GLsizei n)
 {
-	this->_index_buffer.resize(n, 0);
-	glGenBuffers(n, this->_index_buffer.data());
+	glGenBuffers(n, &this->_EBO);
 }
 
-void	Object::set_ebo_data(GLuint ebo,
+void	Mesh::set_ebo_data(GLuint ebo,
 							GLuint array,
 							void*	data,
 							GLsizeiptr size, GLenum usage)
@@ -68,7 +67,7 @@ void	Object::set_ebo_data(GLuint ebo,
 }
 
 
-void	Object::set_vbo_data(GLuint buffer,
+void	Mesh::set_vbo_data(GLuint buffer,
 							GLuint array,
 							void* data,
 							GLsizeiptr size, GLenum usage)
@@ -81,19 +80,4 @@ void	Object::set_vbo_data(GLuint buffer,
 				usage);
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
 	glBindVertexArray(0);
-}
-
-const std::vector<GLuint>&	Object::getVBO(void) const
-{
-	return this->_buffer_objs;
-}
-
-const std::vector<GLuint>&	Object::getVAO(void) const
-{
-	return this->_vertex_arrays;
-}
-
-const std::vector<GLuint>&	Object::getEOB(void) const
-{
-	return this->_index_buffer;
 }

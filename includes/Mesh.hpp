@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Object.hpp                                         :+:      :+:    :+:   */
+/*   Mesh.hpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:19:22 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/11 14:28:13 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:58:35 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,23 @@
 
 #include "Utils.hpp"
 
-class	Object
+struct	Vertex
+{
+	glm::vec3	Position;
+	glm::vec3	Normal;
+};
+
+class	Mesh
 {
 public:
-	Object();
-	Object(const Object& other);
-	~Object();
+	Mesh(const std::vector<Vertex>& vertices,
+		const std::vector<GLuint>& indices);
+	Mesh(const Mesh& other);
+	~Mesh();
+
+	const std::vector<Vertex>	vertices;
+	const std::vector<GLuint>	indices;
+	
 
 	//VAO
 	void	create_vao(GLsizei n);
@@ -40,11 +51,10 @@ public:
 						GLuint array,
 						void* data, GLsizeiptr size, GLenum usage);
 
-	const std::vector<GLuint>&	getVBO(void) const;
-	const std::vector<GLuint>&	getEOB(void) const;
-	const std::vector<GLuint>&	getVAO(void) const;
+	void	DrawMesh(void);
+
 private:
-	std::vector<GLuint>	_vertex_arrays;
-	std::vector<GLuint>	_index_buffer;
-	std::vector<GLuint>	_buffer_objs;
+	GLuint				_VAO;
+	GLuint				_VBO;
+	GLuint				_EBO;
 };

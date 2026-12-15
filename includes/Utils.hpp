@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 15:00:41 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/11 22:22:38 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:09:26 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,3 +52,5 @@
 #include <glm/gtc/type_ptr.hpp>
 
 #include <glm/gtx/quaternion.hpp>
+
+#include <RenderError.hpp>
