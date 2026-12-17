@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:39:24 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/15 16:48:52 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:12:37 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 Mesh::Mesh(const std::vector<Vertex>& mesh_vertices,
 		const std::vector<GLuint>& mesh_indices) : vertices(mesh_vertices), indices(mesh_indices)
 {
-
+	this->setMesh_();
 }
 
 Mesh::Mesh(const Mesh& other) : vertices(other.vertices), indices(other.indices),
@@ -27,8 +27,24 @@ Mesh::Mesh(const Mesh& other) : vertices(other.vertices), indices(other.indices)
 
 Mesh::~Mesh()
 {
-
+	glDeleteBuffers(1, &this->_VBO);
+	glDeleteBuffers(1, &this->_EBO);
+	glDeleteVertexArrays(1, &this->_VAO);
 }
+
+
+void	Mesh::setMesh_()
+{
+	this->create_vao(1);
+	this->create_vbo(1);
+	this->create_ebo(1);
+	this->set_vbo_data(this->_VBO, this->_VAO, &this->vertices[0], sizeof(Vertex) * this->vertices.size(), GL_STATIC_DRAW);
+	this->set_ebo_data(this->_EBO, this->_VAO, &this->indices[0], sizeof(GLuint) * this->indices.size(), GL_STATIC_DRAW);
+	this->set_vertex_attrib(this->_VAO, this->_VBO, 0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)0);
+	this->set_vertex_attrib(this->_VAO, this->_VBO, 1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)(3 * sizeof(GLfloat)));
+	this->set_vertex_attrib(this->_VAO, this->_VBO, 2, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)(3 * sizeof(GLfloat)));
+}
+
 void	Mesh::create_vao(GLsizei n)
 {
 	glGenVertexArrays(n, &this->_VAO);

@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 16:59:55 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/15 17:13:11 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:08:02 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,9 @@ public:
 
 
 	GLuint	getShaderObj(void);
+
+	void	useShader(void);
+	void	setMat4(const char* name, const glm::mat4& mat);
 
 private:
 	void	CreateShaderObj_(void);

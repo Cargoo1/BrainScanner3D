@@ -2,7 +2,8 @@ SRCS = main.cpp \
 	   Render.cpp \
 	   Mesh.cpp \
 	   debug_utils.cpp \
-	   Camera.cpp
+	   Camera.cpp \
+	   tiny_obj_c.c
 
 INCLDS_DIR = ./includes
 

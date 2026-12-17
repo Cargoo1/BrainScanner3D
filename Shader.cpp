@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:04:10 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/15 17:13:41 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:09:08 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,4 +92,21 @@ void	Shader::CreateShaderObj_()
 	glDeleteShader(vs_id);
 	glDetachShader(this->_shader_obj, fs_id);
 	glDeleteShader(fs_id);
+}
+
+GLuint	Shader::getShaderObj(void)
+{
+	return this->_shader_obj;
+}
+
+void	Shader::useShader(void)
+{
+	glUseProgram(this->_shader_obj);
+}
+
+
+void	Shader::setMat4(const char* name, const glm::mat4& mat)
+{
+	GLint	uniMat = glGetUniformLocation(this->_shader_obj, name);
+	glUniformMatrix4fv(uniMat, 1, GL_FALSE, glm::value_ptr(mat));
 }

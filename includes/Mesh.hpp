@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:19:22 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/15 16:58:35 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:30:40 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ struct	Vertex
 {
 	glm::vec3	Position;
 	glm::vec3	Normal;
+	glm::vec3	Color;
 };
 
 class	Mesh
@@ -28,8 +29,8 @@ public:
 	Mesh(const Mesh& other);
 	~Mesh();
 
-	const std::vector<Vertex>	vertices;
-	const std::vector<GLuint>	indices;
+	std::vector<Vertex>	vertices;
+	std::vector<GLuint>	indices;
 	
 
 	//VAO
@@ -54,6 +55,8 @@ public:
 	void	DrawMesh(void);
 
 private:
+	void				setMesh_();
+
 	GLuint				_VAO;
 	GLuint				_VBO;
 	GLuint				_EBO;
