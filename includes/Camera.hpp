@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 14:22:51 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/11 22:29:09 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:50:25 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,12 +28,11 @@ public:
 	Camera(Camera const& other);
 	~Camera();
 
-	const glm::vec3& getUp(void);
-	const glm::vec3& getPositon(void);
-	const glm::vec3& getForwardDirection(void);
-	const glm::vec2& getCurrentCursorPos(void);
-	const glm::vec2& getLastCursorPos(void);
-	const glm::vec3& getRightDirection(void);
+	const glm::vec3&	getUp(void);
+	const glm::vec3&	getPositon(void);
+	const glm::vec3&	getForwardDirection(void);
+	const glm::mat4&	getWorld2Camera(void);
+	const glm::mat4&	getPerspectiveP(void);
 
 
 	void	setRightDirection(const glm::vec3& right_dir);
@@ -44,11 +43,12 @@ public:
 
 	void	UpdatePosition(GLfloat speed_frame, e_direction dir, const glm::vec3& right_direction);
 	void	UpdateDirection();
+	void	CalculateWorld2CameraSpace(void);
 
 private:
 	glm::vec3	_position;
 	glm::vec3	_forward_direction;
-	glm::vec3	_right_direction;
 	glm::vec3	_up;
-	glm::vec2	_last_cursor_pos;
+	glm::mat4	_World2CameraSpace;
+	glm::mat4	_PerspectiveProjection;
 };

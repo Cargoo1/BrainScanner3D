@@ -78,5 +78,69 @@
    "Camera.o"
   ],
   "file": "Camera.cpp"
+ },
+ {
+  "directory": "/home/acamargo/42/trascendence",
+  "arguments": [
+   "c++",
+   "-Wall",
+   "-Werror",
+   "-Wextra",
+   "-I./glm/",
+   "-I./includes/",
+   "-c",
+   "Model.cpp",
+   "-o",
+   "Model.o"
+  ],
+  "file": "Model.cpp"
+ },
+ {
+  "directory": "/home/acamargo/42/trascendence",
+  "arguments": [
+   "c++",
+   "-Wall",
+   "-Werror",
+   "-Wextra",
+   "-I./glm/",
+   "-I./includes/",
+   "-c",
+   "Shader.cpp",
+   "-o",
+   "Shader.o"
+  ],
+  "file": "Shader.cpp"
+ },
+ {
+  "directory": "/home/acamargo/42/trascendence",
+  "arguments": [
+   "c++",
+   "-Wall",
+   "-Werror",
+   "-Wextra",
+   "-I./glm/",
+   "-I./includes/",
+   "-c",
+   "RenderError.cpp",
+   "-o",
+   "RenderError.o"
+  ],
+  "file": "RenderError.cpp"
+ },
+ {
+  "directory": "/home/acamargo/42/trascendence",
+  "arguments": [
+   "c++",
+   "-Wall",
+   "-Werror",
+   "-Wextra",
+   "-I./glm/",
+   "-I./includes/",
+   "-c",
+   "Scene.cpp",
+   "-o",
+   "Scene.o"
+  ],
+  "file": "Scene.cpp"
  }
 ]

@@ -3,7 +3,11 @@ SRCS = main.cpp \
 	   Mesh.cpp \
 	   debug_utils.cpp \
 	   Camera.cpp \
-	   tiny_obj_c.c
+	   Model.cpp \
+	   Shader.cpp \
+	   RenderError.cpp \
+	   Scene.cpp \
+	   Light.cpp
 
 INCLDS_DIR = ./includes
 
@@ -11,7 +15,14 @@ INCLUDES = $(INCLDS_DIR)/Render.hpp \
 		   $(INCLDS_DIR)/Utils.hpp \
 		   $(INCLDS_DIR)/Mesh.hpp \
 		   $(INCLDS_DIR)/debug_utils.hpp \
-		   $(INCLDS_DIR)/Camera.hpp
+		   $(INCLDS_DIR)/Camera.hpp \
+		   $(INCLDS_DIR)/tiny_obj_loader.h \
+		   $(INCLDS_DIR)/Mesh.hpp \
+		   $(INCLDS_DIR)/Model.hpp \
+		   $(INCLDS_DIR)/Shader.hpp \
+		   $(INCLDS_DIR)/RenderError.hpp \
+		   $(INCLDS_DIR)/Scene.hpp \
+		   $(INCLDS_DIR)/Light.hpp 
 
 
 CFLAGS = -Wall -Werror -Wextra -I./glm/ -I$(INCLDS_DIR)/

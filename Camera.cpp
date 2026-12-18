@@ -6,18 +6,22 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 14:41:53 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/13 23:18:01 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:51:03 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <Camera.hpp>
 
 Camera::Camera(const glm::vec3& up, const glm::vec3& position) :
-			_position(position), _forward_direction(0.f, 0.f, -1.f), _up(up),
-			_last_cursor_pos((double)WIN_WIDTH / 2.0, (double)WIN_HEIGHT / 2.0)
+			_position(position), _forward_direction(0.f, 0.f, -1.f), _up(up)
 
 {
-	this->_right_direction = glm::cross(this->_forward_direction, this->_up);
+	this->_World2CameraSpace = glm::lookAt(this->_position,
+							this->_position + this->_forward_direction,
+							this->_up);
+	this->_PerspectiveProjection = glm::perspective(glm::radians(60.f),
+									static_cast<GLfloat>(WIN_WIDTH) / static_cast<GLfloat>(WIN_HEIGHT),
+									0.1f, 100.f);
 }
 
 Camera::Camera(Camera const& other)
@@ -85,22 +89,19 @@ void	Camera::setForwardDir(const glm::vec3& dir)
 	this->_forward_direction = dir;
 }
 
-const glm::vec2&	Camera::getLastCursorPos(void)
+const glm::mat4&	Camera::getWorld2Camera(void)
 {
-	return this->_last_cursor_pos;
+	return this->_World2CameraSpace;
 }
 
-void	Camera::setLastCursorPos(const glm::vec2& pos)
+const glm::mat4&	Camera::getPerspectiveP(void)
 {
-	this->_last_cursor_pos = pos;
+	return this->_PerspectiveProjection;
 }
 
-const glm::vec3&	Camera::getRightDirection(void)
+void	Camera::CalculateWorld2CameraSpace(void)
 {
-	return this->_right_direction;
-}
-
-void	Camera::setRightDirection(const glm::vec3& right_dir)
-{
-	this->_right_direction = right_dir;
+	this->_World2CameraSpace = glm::lookAt(this->_position,
+							this->_position + this->_forward_direction,
+							this->_up);
 }

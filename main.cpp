@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:07:43 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/17 15:15:58 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:38:16 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	main()
 	try
 	{
 		render.init();
-	} catch(Render::RenderError& e)
+	} catch(RenderError& e)
 	{
 		std::cerr << e.what() << '\n';
 		return 1;
