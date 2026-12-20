@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 18:10:14 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/18 21:26:05 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/19 20:55:55 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ void	Scene::addModel(const char* filename)
 	Model& model = this->_models.emplace_back(filename);
 	model.scale(glm::vec3(5.f, 5.f, 5.f));
 	model.translate(glm::vec3(0.f, -0.2f, -2.f));
-	model.CalculateObj2World();
+	model.CalculateModelM();
 }
 
 Camera&	Scene::getCamera(void)
@@ -52,11 +52,12 @@ void	Scene::Draw(const Shader& shader)
 	for (Model& model : this->_models)
 	{
 		shader.useShader();
-		shader.setMat4("Obj2World", model.getObj2World());
+		shader.setMat4("ModelM", model.getModelM());
+		shader.setMat3("ModelNM", model.getModelNormalM());
 		shader.setMat4("World2Camera", this->_camera.getWorld2Camera());
 		shader.setMat4("PerspectiveP", this->_camera.getPerspectiveP());
-		shader.setVec3("l_color", this->_lights[0].getColor());
-		shader.setVec3("l_pos", this->_lights[0].getPos());
+		shader.setVec3("light_color", this->_lights[0].getColor());
+		shader.setVec3("light_pos", this->_lights[0].getPos());
 		model.Draw();
 	}
 }

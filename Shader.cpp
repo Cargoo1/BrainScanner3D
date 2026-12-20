@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:04:10 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/18 21:42:53 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/19 20:40:21 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,4 +115,10 @@ void	Shader::setVec3(const char* name, const glm::vec3& vec) const
 {
 	GLint	uniVec = glGetUniformLocation(this->_shader_obj, name);
 	glUniform3fv(uniVec, 1, glm::value_ptr(vec));
+}
+
+void	Shader::setMat3(const char* name, const glm::mat3& mat) const
+{
+	GLint	uniMat = glGetUniformLocation(this->_shader_obj, name);
+	glUniformMatrix3fv(uniMat, 1, GL_FALSE, glm::value_ptr(mat));
 }

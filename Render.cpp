@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:36 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/18 21:43:48 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/19 21:00:18 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ GLFWwindow*	Render::getWindow(void)
 void	Render::init()
 {
 	this->initWindow_();
-	this->_scene.addModel("stanford-bunny.obj");
+	this->_scene.addModel("basher.obj");
 	this->_scene.addLight(glm::vec3(0.f, 0.f, -1.f), glm::vec3(0.f, 0.f, 0.f), glm::vec3(1.f, 1.f, 1.f));
 	glEnable(GL_DEPTH_TEST);
 	glEnable(GL_CULL_FACE);
@@ -122,7 +122,8 @@ void	Render::processInput(float delta_time)
 	}
 	if (moved)
 	{
-		this->_scene.getModels()[0].CalculateObj2World();
+		this->_scene.getModels()[0].CalculateModelM();
+		this->_scene.getModels()[0].CalculateModelNormalM();
 		render_camera.CalculateWorld2CameraSpace();
 	}
 }

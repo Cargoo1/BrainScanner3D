@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 16:59:55 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/18 20:35:49 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/19 20:38:45 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ public:
 	void	useShader(void) const;
 	void	setMat4(const char* name, const glm::mat4& mat) const;
 	void	setVec3(const char* name, const glm::vec3& vec) const;
+	void	setMat3(const char* name, const glm::mat3& mat) const;
 
 private:
 	void	CreateShaderObj_(void);

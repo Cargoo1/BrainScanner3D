@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 15:12:52 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/18 21:44:09 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/19 20:41:26 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,11 @@
 Model::Model(const char* filename) : _rotation(1.f),
 									_translation(1.f),
 									_scaling(1.f),
-									_Obj2World(1.f)
+									_ModelM(1.f)
 {
 	LoadModelFromFile_(filename);
+	CalculateModelM();
+	CalculateModelNormalM();
 }
 
 Model::Model(const Model& other) : _meshes(other._meshes)
@@ -123,12 +125,22 @@ void	Model::translate(const glm::vec3& traslation)
 	this->_translation = glm::translate(this->_translation, traslation);
 }
 
-void	Model::CalculateObj2World(void)
+void	Model::CalculateModelM(void)
 {
-	this->_Obj2World = this->_translation * this->_scaling * this->_rotation;
+	this->_ModelM = this->_translation * this->_scaling * this->_rotation;
 }
 
-glm::mat4&	Model::getObj2World(void)
+void	Model::CalculateModelNormalM(void)
 {
-	return this->_Obj2World;
+	this->_ModelNormalM = glm::mat3(glm::transpose(glm::inverse(this->_ModelM)));
+}
+
+glm::mat4&	Model::getModelM(void)
+{
+	return this->_ModelM;
+}
+
+glm::mat3&	Model::getModelNormalM(void)
+{
+	return this->_ModelNormalM;
 }
