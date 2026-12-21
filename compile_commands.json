@@ -142,5 +142,21 @@
    "Scene.o"
   ],
   "file": "Scene.cpp"
+ },
+ {
+  "directory": "/home/acamargo/42/trascendence",
+  "arguments": [
+   "c++",
+   "-Wall",
+   "-Werror",
+   "-Wextra",
+   "-I./glm/",
+   "-I./includes/",
+   "-c",
+   "Light.cpp",
+   "-o",
+   "Light.o"
+  ],
+  "file": "Light.cpp"
  }
 ]

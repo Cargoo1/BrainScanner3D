@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:45 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/18 18:39:53 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:12:12 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 
 #include <Utils.hpp>
 #include <debug_utils.hpp>
+#include "../nifti_clib/niftilib/nifti1.h"
+#include "../nifti_clib/niftilib/nifti1_io.h"
 #include <Scene.hpp>
 
 #ifdef DEBUG

@@ -11,6 +11,8 @@ SRCS = main.cpp \
 
 INCLDS_DIR = ./includes
 
+NIFTI_LIB = ./nifti_clib/niftilib/libniftiio.a
+
 INCLUDES = $(INCLDS_DIR)/Render.hpp \
 		   $(INCLDS_DIR)/Utils.hpp \
 		   $(INCLDS_DIR)/Mesh.hpp \
@@ -35,7 +37,7 @@ NAME = brainscanner
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CC) $(OBJS) $(LINKFLAGS) -o $(NAME)
+	$(CC) $(OBJS) $(NIFTI_LIB) $(LINKFLAGS) -o $(NAME)
 
 %.o: %.cpp $(INCLUDES)
 	$(CC) $(CFLAGS) -c $< -o $@
