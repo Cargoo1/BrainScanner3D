@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:59:36 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/22 00:07:21 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:26:50 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,8 +31,8 @@ GLFWwindow*	Render::getWindow(void)
 void	Render::init()
 {
 	this->initWindow_();
-	this->_scene.addModel("stanford-bunny.obj");
-	this->_scene.addLight(glm::vec3(0.f, 0.f, -1.f), glm::vec3(0.f, 0.f, 0.f), glm::vec3(0.f, 1.f, 1.f));
+	this->_scene.addModel("./marching_cubes/test.obj");
+	this->_scene.addLight(glm::vec3(0.f, 0.f, -1.f), glm::vec3(0.f, 2.f, -2.f), glm::vec3(0.f, 1.f, 1.f));
 	glEnable(GL_DEPTH_TEST);
 	glEnable(GL_CULL_FACE);
 	glCullFace(GL_BACK);

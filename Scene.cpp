@@ -6,7 +6,7 @@
 /*   By: acamargo <acamargo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 18:10:14 by acamargo          #+#    #+#             */
-/*   Updated: 2026/12/21 21:42:36 by acamargo         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:26:35 by acamargo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ std::vector<Model>&	Scene::getModels(void)
 void	Scene::addModel(const char* filename)
 {
 	Model& model = this->_models.emplace_back(filename);
-	model.scale(glm::vec3(1.f, 1.f, 1.f));
+	model.scale(glm::vec3(4.f, 4.f, 4.f));
 	model.translate(glm::vec3(0.f, -0.2f, -5.f));
 	model.CalculateModelM();
 }
